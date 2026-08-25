@@ -6,6 +6,8 @@ import threading
 import time
 from flask import Flask, render_template, request, jsonify, Response, stream_with_context
 import requests
+from downloader import get_tiktok_video_info
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 app = Flask(
     __name__, 
@@ -21,11 +23,20 @@ def clean_filename(filename: str, default: str = "tiktok_video") -> str:
     cleaned = cleaned.strip()[:60]
     return cleaned if cleaned else default
 
+@app.errorhandler(Exception)
+def handle_exception(e):
+    """Herhangi bir sunucu hatasında her zaman JSON döner."""
+    return jsonify({
+        'success': False,
+        'error': f'Sunucu hatası: {str(e)}'
+    }), 500
+
 @app.route('/')
 def index():
     return render_template('index.html')
 
 @app.route('/api/analyze', methods=['POST'])
+@app.route('/analyze', methods=['POST'])
 def analyze():
     """TikTok video bağlantısını analiz eder ve indirme linklerini döner."""
     data = request.get_json(silent=True) or {}
@@ -44,6 +55,7 @@ def analyze():
         return jsonify(result), 400
 
 @app.route('/api/download')
+@app.route('/download')
 def download_proxy():
     """
     CORS ve CDN kısıtlamalarını aşmak için videoyu/sesi 

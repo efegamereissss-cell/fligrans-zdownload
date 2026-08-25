@@ -72,6 +72,50 @@ body {
 .header {
     text-align: center;
     margin-bottom: 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.header-top {
+    margin-bottom: 14px;
+}
+
+.developer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(254, 44, 85, 0.12);
+    border: 1px solid rgba(254, 44, 85, 0.35);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: #fff;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 15px rgba(254, 44, 85, 0.2);
+    transition: var(--transition);
+}
+
+.developer-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(254, 44, 85, 0.4);
+    border-color: var(--tiktok-pink);
+}
+
+.dev-icon {
+    font-size: 1rem;
+}
+
+.dev-label {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.dev-name {
+    color: var(--tiktok-cyan);
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 8px rgba(37, 244, 238, 0.5);
 }
 
 .logo-wrapper {
@@ -691,6 +735,27 @@ body {
     font-size: 0.85rem;
     border-top: 1px solid rgba(255, 255, 255, 0.05);
     padding-top: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-dev {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.dev-tag {
+    color: var(--tiktok-cyan);
+    font-weight: 700;
+    background: rgba(37, 244, 238, 0.1);
+    border: 1px solid rgba(37, 244, 238, 0.25);
+    padding: 2px 10px;
+    border-radius: 12px;
 }
 
 /* Toast Bildirim */

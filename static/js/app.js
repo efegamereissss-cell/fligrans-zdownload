@@ -82,15 +82,25 @@ document.addEventListener('DOMContentLoaded', () => {
             const response = await fetch('/api/analyze', {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
                 },
                 body: JSON.stringify({ url })
             });
 
-            const data = await response.json();
+            let data;
+            const contentType = response.headers.get('content-type') || '';
+            
+            if (contentType.includes('application/json')) {
+                data = await response.json();
+            } else {
+                const rawText = await response.text();
+                console.warn('Sunucudan JSON olmayan yanıt geldi:', rawText);
+                throw new Error('Bağlantı doğrulanamadı. Lütfen geçerli ve herkese açık bir TikTok video bağlantısı girin.');
+            }
 
             if (!response.ok || !data.success) {
-                throw new Error(data.error || 'Video bilgileri alınamadı.');
+                throw new Error(data.error || 'Video bilgileri alınamadı. TikTok hesabı gizli veya video silinmiş olabilir.');
             }
 
             renderResults(data);
